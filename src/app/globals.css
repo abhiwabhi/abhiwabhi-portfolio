@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-doodle: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive;
+  
+  --color-ocean-shallow: #a5f3fc;
+  --color-ocean-mid: #0891b2;
+  --color-ocean-deep: #164e63;
+  --color-ocean-abyss: #083344;
+}
+
+:root {
+  --background: #a5f3fc;
+  --foreground: #164e63;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-doodle overflow-x-hidden;
+    background: linear-gradient(to bottom, #a5f3fc 0%, #0891b2 20%, #164e63 60%, #083344 100%);
+  }
+}
+
+/* Custom hand-drawn border effect */
+.doodle-border {
+  border: 3px solid currentColor;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+}
+
+.doodle-shadow {
+  filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.1));
+}
+
+/* Hide scrollbar for immersive experience */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
